@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For My Love ❤️ | Anu & Hemanth</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-dark: #05050A;
+      --bg-navy: #0B0E1B;
+      --rose-gold: #E8B4B8;
+      --rose-gold-glow: rgba(232, 180, 184, 0.4);
+      --soft-pink: #FFCCD5;
+      --accent-red: #E63946;
+      --text-white: #F8F9FA;
+      --glass-bg: rgba(18, 22, 36, 0.55);
+      --glass-border: rgba(232, 180, 184, 0.25);
+      --font-cursive: 'Great Vibes', cursive;
+      --font-sans: 'Poppins', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--rose-gold);
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       2. MAIN CONTAINER & GLASSMORPHISM STYLING
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px 30px;
+      margin-bottom: 80px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(232, 180, 184, 0.05);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+    }
+
+    /* Typography Utilities */
+    .title-cursive {
+      font-family: var(--font-cursive);
+      color: var(--rose-gold);
+      text-align: center;
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px var(--rose-gold-glow);
+    }
+
+    .subtitle-sans {
+      text-align: center;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+      margin-bottom: 30px;
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 40px;
+    }
+
+    .hero-names {
+      font-family: var(--font-cursive);
+      font-size: 5.5rem;
+      background: linear-gradient(135deg, #FFFFFF 20%, var(--rose-gold) 60%, var(--soft-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+      line-height: 1.2;
+      filter: drop-shadow(0 0 25px rgba(232, 180, 184, 0.4));
+    }
+
+    .main-heart {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin: 30px auto;
+    }
+
+    .main-heart svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--accent-red);
+      filter: drop-shadow(0 0 20px var(--accent-red));
+      animation: heartbeat 1.4s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.25); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.25); }
+      70% { transform: scale(1); }
+    }
+
+    /* Countdown Timer */
+    .timer-container {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .timer-title {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--soft-pink);
+      margin-bottom: 20px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 15px 5px;
+      backdrop-filter: blur(8px);
+    }
+
+    .timer-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-white);
+      text-shadow: 0 0 10px var(--rose-gold);
+    }
+
+    .timer-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--rose-gold);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       4. PROPOSAL SECTION & INTERACTION
+       ========================================================================== */
+    .proposal-section {
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    .proposal-title {
+      font-family: var(--font-cursive);
+      font-size: 4.5rem;
+      color: #ffffff;
+      text-shadow: 0 0 30px var(--rose-gold-glow), 0 0 60px var(--accent-red);
+      margin-bottom: 50px;
+      line-height: 1.2;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      position: relative;
+      min-height: 80px;
+    }
+
+    .btn-proposal {
+      padding: 16px 48px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--accent-red), #ff4d6d);
+      color: #ffffff;
+      box-shadow: 0 0 30px rgba(230, 57, 70, 0.6);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 50px rgba(230, 57, 70, 0.9);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-white);
+      border: 1px solid var(--glass-border);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       5. FINAL SUCCESS SCREEN
+       ========================================================================== */
+    #success-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      z-index: 20000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #success-screen.active {
+      display: flex;
+    }
+
+    .success-title {
+      font-family: var(--font-cursive);
+      font-size: 5rem;
+      color: var(--rose-gold);
+      text-shadow: 0 0 40px var(--rose-gold-glow), 0 0 80px var(--accent-red);
+      margin-bottom: 20px;
+    }
+
+    .success-subtitle {
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      color: var(--soft-pink);
+      max-width: 600px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-names { font-size: 3.8rem; }
+      .title-cursive { font-size: 2.8rem; }
+      .proposal-title { font-size: 3rem; }
+      .success-title { font-size: 3.2rem; }
+      
+      .timer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      
+      .glass-card {
+        padding: 25px 18px;
+        margin-bottom: 50px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .btn-proposal {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- HERO SECTION -->
+    <section class="glass-card hero">
+      <h2 class="subtitle-sans">For My Forever Love</h2>
+      <h1 class="hero-names">Anu & Hemanth</h1>
+      
+      <div class="main-heart">
+        <svg viewBox="0 0 32 32">
+          <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,23.6,16,23.6s16-14.2,16-23.6C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+      </div>
+
+      <!-- TIMER DISPLAY -->
+      <div class="timer-container">
+        <div class="timer-title">TIME SPENT TOGETHER</div>
+        <div class="timer-grid">
+          <div class="timer-box"><div class="timer-num" id="years">0</div><div class="timer-label">Years</div></div>
+          <div class="timer-box"><div class="timer-num" id="months">0</div><div class="timer-label">Months</div></div>
+          <div class="timer-box"><div class="timer-num" id="days">0</div><div class="timer-label">Days</div></div>
+          <div class="timer-box"><div class="timer-num" id="hours">0</div><div class="timer-label">Hours</div></div>
+          <div class="timer-box"><div class="timer-num" id="minutes">0</div><div class="timer-label">Mins</div></div>
+          <div class="timer-box"><div class="timer-num" id="seconds">0</div><div class="timer-label">Secs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSAL SECTION -->
+    <section class="glass-card proposal-section">
+      <h2 class="proposal-title">Will You Be Mine Forever?</h2>
+      <div class="btn-group">
+        <button class="btn-proposal btn-yes" onclick="showSuccess()">YES! ❤️</button>
+        <button class="btn-proposal btn-no" id="no-btn" onmouseover="moveNoBtn()" onclick="moveNoBtn()">No</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div id="success-screen">
+    <h1 class="success-title">Forever Starts Today ❤️</h1>
+    <p class="success-subtitle">Made with Endless Love by Anu for Hemanth</p>
+  </div>
+
+  <footer>
+    Made with Endless Love by Anu for Hemanth ❤️
+  </footer>
+
+  <script>
+    // 1. LIVE COUNTDOWN TIMER (Start date: March 18, 2021)
+    const startDate = new Date('2021-03-18T00:00:00');
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const seconds = Math.floor((diff / 1000) % 60);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const days = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30);
+      const months = Math.floor((diff / (1000 * 60 * 60 * 24 * 30.4375)) % 12);
+      const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+
+      document.getElementById('years').innerText = years;
+      document.getElementById('months').innerText = months;
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = hours;
+      document.getElementById('minutes').innerText = minutes;
+      document.getElementById('seconds').innerText = seconds;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 2. PLAYFUL "NO" BUTTON MOVING LOGIC
+    function moveNoBtn() {
+      const btn = document.getElementById('no-btn');
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 100);
+      btn.style.position = 'fixed';
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+    }
+
+    // 3. SHOW SUCCESS SCREEN ON "YES" CLICK
+    function showSuccess() {
+      document.getElementById('success-screen').classList.add('active');
+    }
+  </script>
+</body>
+</html>
